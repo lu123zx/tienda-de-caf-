@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Paleta Hora Punta expresada como tokens shadcn/ui */
+    --background: #f7f6f3; /* porcelain */
+    --foreground: #14110f; /* ink */
+
+    --card: #f7f6f3;
+    --card-foreground: #14110f;
+    --popover: #fbfaf8;
+    --popover-foreground: #14110f;
+
+    --primary: #4a5240; /* olive */
+    --primary-foreground: #f7f6f3;
+
+    --secondary: #eae7e1;
+    --secondary-foreground: #14110f;
+
+    --muted: #eae7e1;
+    --muted-foreground: #6e6a64; /* smoke */
+
+    --accent: #b07a4c; /* copper */
+    --accent-foreground: #14110f;
+
+    --destructive: #a23b2e;
+    --destructive-foreground: #f7f6f3;
+
+    --border: rgba(20, 17, 15, 0.12);
+    --input: rgba(20, 17, 15, 0.18);
+    --ring: #b07a4c; /* copper focus ring */
+
+    --radius: 4px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-porcelain text-ink font-body text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  ::selection {
+    background-color: theme("colors.olive");
+    color: theme("colors.porcelain");
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.copper");
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .container-hp {
+    @apply mx-auto w-full max-w-[1360px] px-5 md:px-8;
+  }
+}
